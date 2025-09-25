@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Турецкие слова и выражения</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Легкий серый фон */
+            color: #1a202c; /* Темный текст */
+        }
+        .container {
+            max-width: 1000px;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        .collapsible-header {
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background-color: #e2e8f0;
+            border-radius: 0.75rem;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .collapsible-header:hover {
+            background-color: #cbd5e1;
+        }
+        .collapsible-header h2 {
+            margin: 0;
+        }
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .collapsible-content.active {
+            max-height: 4000px; /* Increased for more content */
+            padding-top: 1rem;
+        }
+        .arrow {
+            transition: transform 0.3s ease-in-out;
+        }
+        .arrow.rotate {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="container mx-auto flex flex-col items-center">
+        <!-- Main title -->
+        <h1 class="text-4xl md:text-5xl font-bold mb-4 text-center text-indigo-700">Самых распространенные турецкие слова и выражения</h1>
+        <p class="text-lg text-center text-gray-600 mb-8">
+            Нажимайте на заголовок каждого уровня, чтобы увидеть список слов и выражений.
+        </p>
+
+        <!-- Level 1: Basic (1-100) -->
+        <div class="card w-full">
+            <div class="collapsible-header" onclick="toggleContent('content1')">
+                <h2 class="text-xl md:text-3xl font-semibold text-indigo-600">1-100: Базовый уровень (для туристов и новичков)</h2>
+                <span class="arrow text-3xl text-indigo-600 font-bold">&#9654;</span>
+            </div>
+            <div id="content1" class="collapsible-content">
+                <p class="text-sm text-center text-gray-500 mb-6">
+                    Самые важные слова и выражения для выживания и базового общения.
+                </p>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Nouns and Pronouns -->
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Существительные и местоимения</h3>
+                        <ul class="space-y-2">
+                            <li><strong>Ben</strong> (Бен) - я</li>
+                            <li><strong>Sen</strong> (Сен) - ты</li>
+                            <li><strong>O</strong> (О) - он/она/оно</li>
+                            <li><strong>Biz</strong> (Биз) - мы</li>
+                            <li><strong>Siz</strong> (Сиз) - вы</li>
+                            <li><strong>Onlar</strong> (Онлар) - они</li>
+                            <li><strong>Ev</strong> (Эв) - дом</li>
+                            <li><strong>Su</strong> (Су) - вода</li>
+                            <li><strong>Ekmek</strong> (Экмек) - хлеб</li>
+                            <li><strong>Para</strong> (Пара) - деньги</li>
+                            <li><strong>Merhaba</strong> (Мерхаба) - привет/здравствуйте</li>
+                            <li><strong>Günaydın</strong> (Гюнайдын) - доброе утро</li>
+                            <li><strong>İyi akşamlar</strong> (Ийи акшамлар) - добрый вечер</li>
+                            <li><strong>Görüşürüz</strong> (Гёрюшюрюз) - увидимся (пока)</li>
+                            <li><strong>Evet</strong> (Эвет) - да</li>
+                            <li><strong>Hayır</strong> (Хаир) - нет</li>
+                            <li><strong>Lütfen</strong> (Лютфен) - пожалуйста</li>
+                            <li><strong>Teşekkür ederim</strong> (Тешеккюр эдерим) - спасибо</li>
+                            <li><strong>Afiyet olsun</strong> (Афийет олсун) - приятного аппетита</li>
+                        </ul>
+                    </div>
+    
+                    <!-- Verbs -->
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Глаголы</h3>
+                        <ul class="space-y-2">
+                            <li><strong>Gitmek</strong> (Гитмек) - идти, уходить</li>
+                            <li><strong>Gelmek</strong> (Гельмек) - приходить, приезжать</li>
+                            <li><strong>Yapmak</strong> (Япмак) - делать</li>
+                            <li><strong>Bilmek</strong> (Бильмек) - знать</li>
+                            <li><strong>Sevmek</strong> (Севмек) - любить</li>
+                            <li><strong>İstiyorum</strong> (Истиёрум) - я хочу</li>
+                            <li><strong>Anlıyorum</strong> (Анлыёрум) - я понимаю</li>
+                            <li><strong>Konuşmak</strong> (Конушмак) - говорить</li>
+                            <li><strong>Yemek</strong> (Йемек) - есть (кушать)</li>
+                            <li><strong>İçmek</strong> (Ичмек) - пить</li>
+                        </ul>
+                    </div>
+    
+                    <!-- Adjectives and Adverbs -->
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Прилагательные и наречия</h3>
+                        <ul class="space-y-2">
+                            <li><strong>İyi</strong> (Ийи) - хороший</li>
+                            <li><strong>Kötü</strong> (Кётю) - плохой</li>
+                            <li><strong>Büyük</strong> (Бюйюк) - большой</li>
+                            <li><strong>Küçük</strong> (Кючюк) - маленький</li>
+                            <li><strong>Yeni</strong> (Йени) - новый</li>
+                            <li><strong>Eski</strong> (Эски) - старый</li>
+                            <li><strong>Çok</strong> (Чок) - очень, много</li>
+                            <li><strong>Az</strong> (Аз) - мало</li>
+                            <li><strong>Şimdi</strong> (Шимди) - сейчас</li>
+                            <li><strong>Sonra</strong> (Сонра) - потом</li>
+                            <li><strong>Hızlı</strong> (Хызлы) - быстрый</li>
+                            <li><strong>Yavaş</strong> (Яваш) - медленный</li>
+                        </ul>
+                    </div>
+                </div>
+    
+                <!-- Conversation Phrases -->
+                <div class="bg-blue-50 p-6 rounded-xl mt-6">
+                    <h3 class="text-xl font-bold mb-3 text-blue-800">Разговорные выражения (1-100)</h3>
+                    <ul class="space-y-2">
+                        <li><strong>Merhaba, nasılsınız?</strong> (Мерхаба, насылсыныз?) - Здравствуйте, как ваши дела?</li>
+                        <li><strong>İyiyim, teşekkür ederim.</strong> (Ийим, тешеккюр эдерим) - Я хорошо, спасибо.</li>
+                        <li><strong>Adınız ne?</strong> (Адыныз не?) - Как вас зовут?</li>
+                        <li><strong>Benim adım...</strong> (Беним адым...) - Меня зовут...</li>
+                        <li><strong>Sizinki kaç para?</strong> (Сизинки кач пара?) - Сколько это стоит?</li>
+                        <li><strong>Nereden geliyorsunuz?</strong> (Нереден гелиёрусунуз?) - Откуда вы?</li>
+                        <li><strong>Nereye gidiyorsunuz?</strong> (Нерейе гидиёрусунуз?) - Куда вы идете?</li>
+                        <li><strong>Yardım edin, lütfen.</strong> (Ярдым эдин, лютфен) - Помогите, пожалуйста.</li>
+                        <li><strong>Türkçe bilmiyorum.</strong> (Тюркче бильмиёрум) - Я не знаю турецкий.</li>
+                        <li><strong>Bir fincan çay/kahve, lütfen.</strong> (Бир финджан чай/кахве, лютфен) - Чашку чая/кофе, пожалуйста.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 2: Intermediate (101-500) -->
+        <div class="card w-full">
+            <div class="collapsible-header" onclick="toggleContent('content2')">
+                <h2 class="text-xl md:text-3xl font-semibold text-indigo-600">101-500: Повседневный словарный запас</h2>
+                <span class="arrow text-3xl text-indigo-600 font-bold">&#9654;</span>
+            </div>
+            <div id="content2" class="collapsible-content">
+                <p class="text-sm text-center text-gray-500 mb-6">
+                    Слова, необходимые для повседневного общения.
+                </p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Nouns -->
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Существительные</h3>
+                        <ul class="space-y-2">
+                            <li><strong>Aile</strong> (Аиле) - семья</li>
+                            <li><strong>Arkadaş</strong> (Аркадаш) - друг</li>
+                            <li><strong>Hava</strong> (Хава) - погода</li>
+                            <li><strong>Zaman</strong> (Заман) - время</li>
+                            <li><strong>Şehir</strong> (Шехир) - город</li>
+                            <li><strong>Cadde</strong> (Джадде) - улица</li>
+                            <li><strong>Araba</strong> (Араба) - машина</li>
+                            <li><strong>Tren</strong> (Трен) - поезд</li>
+                            <li><strong>Uçak</strong> (Учак) - самолет</li>
+                            <li><strong>Saat</strong> (Саат) - час, часы</li>
+                            <li><strong>Telefon</strong> (Телефон) - телефон</li>
+                            <li><strong>Kitap</strong> (Китап) - книга</li>
+                            <li><strong>Okul</strong> (Окул) - школа</li>
+                            <li><strong>İş</strong> (Иш) - работа</li>
+                            <li><strong>Market</strong> (Маркет) - магазин, рынок</li>
+                            <li><strong>Restoran</strong> (Ресторан) - ресторан</li>
+                            <li><strong>Banka</strong> (Банка) - банк</li>
+                            <li><strong>Hastane</strong> (Хастане) - больница</li>
+                            <li><strong>Müze</strong> (Мюзе) - музей</li>
+                            <li><strong>Yol</strong> (Йол) - дорога</li>
+                            <li><strong>Kapı</strong> (Капы) - дверь</li>
+                            <li><strong>Pencere</strong> (Пенджере) - окно</li>
+                            <li><strong>Masa</strong> (Маса) - стол</li>
+                            <li><strong>Sandalye</strong> (Сандалье) - стул</li>
+                            <li><strong>Oda</strong> (Ода) - комната</li>
+                            <li><strong>Düşünmek</strong> (Дюшюнмек) - думать</li>
+                            <li><strong>Hissetmek</strong> (Хисметмек) - чувствовать</li>
+                            <li><strong>Gülmek</strong> (Гюльмек) - смеяться</li>
+                            <li><strong>Ağlamak</strong> (Ааламак) - плакать</li>
+                            <li><strong>Beklemek</strong> (Беклемек) - ждать</li>
+                            <li><strong>Hazırlamak</strong> (Хазырламак) - готовить</li>
+                            <li><strong>Değişmek</strong> (Деишмек) - меняться</li>
+                            <li><strong>Kullanmak</strong> (Кулланмак) - использовать</li>
+                            <li><strong>Anlatmak</strong> (Анлатмак) - объяснять, рассказывать</li>
+                            <li><strong>Sormak</strong> (Сормак) - спрашивать</li>
+                            <li><strong>Cevap vermek</strong> (Джевап вермек) - отвечать</li>
+                            <li><strong>Eğlenmek</strong> (Эленмек) - веселиться</li>
+                            <li><strong>Hayat</strong> (Хаят) - жизнь</li>
+                            <li><strong>Ölüm</strong> (Олюм) - смерть</li>
+                            <li><strong>Sevgi</strong> (Севги) - любовь</li>
+                            <li><strong>Nefret</strong> (Нефрет) - ненависть</li>
+                            <li><strong>Rüya</strong> (Рюя) - мечта, сон</li>
+                            <li><strong>Bilim</strong> (Билим) - наука</li>
+                            <li><strong>Sanat</strong> (Санат) - искусство</li>
+                            <li><strong>Politika</strong> (Политика) - политика</li>
+                            <li><strong>Ekonomi</strong> (Экономи) - экономика</li>
+                            <li><strong>Tarih</strong> (Тарих) - история</li>
+                            <li><strong>Gelecek</strong> (Геледжек) - будущее</li>
+                            <li><strong>Geçmiş</strong> (Гечмиш) - прошлое</li>
+                            <li><strong>Yardım</strong> (Ярдым) - помощь</li>
+                            <li><strong>Problem</strong> (Проблем) - проблема</li>
+                            <li><strong>Çözüm</strong> (Чёзум) - решение</li>
+                            <li><strong>Neden</strong> (Неден) - причина</li>
+                            <li><strong>Sonuç</strong> (Сонуч) - результат</li>
+                            <li><strong>Fikir</strong> (Фикир) - идея</li>
+                            <li><strong>His</strong> (Хис) - чувство</li>
+                            <li><strong>Duygu</strong> (Дуйгу) - эмоция</li>
+                        </ul>
+                    </div>
+                    <!-- Verbs -->
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Глаголы</h3>
+                        <ul class="space-y-2">
+                            <li><strong>Görmek</strong> (Гёрмек) - видеть</li>
+                            <li><strong>Almak</strong> (Алмак) - брать, покупать</li>
+                            <li><strong>Vermemek</strong> (Вермек) - давать</li>
+                            <li><strong>Bulmak</strong> (Булмак) - находить</li>
+                            <li><strong>Aramak</strong> (Арамак) - искать, звонить</li>
+                            <li><strong>Başlamak</strong> (Башламак) - начинать</li>
+                            <li><strong>Bitmek</strong> (Битмек) - заканчиваться</li>
+                            <li><strong>Öğrenmek</strong> (Эренмек) - учиться</li>
+                            <li><strong>Çalışmak</strong> (Чалышмак) - работать</li>
+                            <li><strong>Oynamak</strong> (Ойнамак) - играть</li>
+                            <li><strong>Dinlemek</strong> (Динлемек) - слушать</li>
+                            <li><strong>Yazmak</strong> (Язмак) - писать</li>
+                            <li><strong>Okumak</strong> (Окумак) - читать</li>
+                            <li><strong>Seyretmek</strong> (Сейретмек) - смотреть (ТВ, кино)</li>
+                        </ul>
+                    </div>
+                    <!-- Adjectives and Adverbs -->
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Прилагательные и наречия</h3>
+                        <ul class="space-y-2">
+                            <li><strong>Zor</strong> (Зор) - трудный</li>
+                            <li><strong>Kolay</strong> (Колай) - легкий</li>
+                            <li><strong>Güzel</strong> (Гюзель) - красивый</li>
+                            <li><strong>Çirkin</strong> (Чиркин) - некрасивый</li>
+                            <li><strong>Sıcak</strong> (Сыджак) - горячий, теплый</li>
+                            <li><strong>Soğuk</strong> (Соук) - холодный</li>
+                            <li><strong>Doğru</strong> (Доуру) - правильный</li>
+                            <li><strong>Yanlış</strong> (Янлыш) - неправильный</li>
+                            <li><strong>Mutlu</strong> (Мутлу) - счастливый</li>
+                            <li><strong>Üzgün</strong> (Узгюн) - грустный</li>
+                            <li><strong>Genç</strong> (Генч) - молодой</li>
+                            <li><strong>Yaşlı</strong> (Яшлы) - старый</li>
+                            <li><strong>Uzun</strong> (Узун) - длинный, высокий</li>
+                            <li><strong>Kısa</strong> (Кыса) - короткий</li>
+                            <li><strong>Yakın</strong> (Якын) - близкий</li>
+                            <li><strong>Uzak</strong> (Узак) - далекий</li>
+                            <li><strong>Dün</strong> (Дюн) - вчера</li>
+                            <li><strong>Bugün</strong> (Бугюн) - сегодня</li>
+                            <li><strong>Yarın</strong> (Ярын) - завтра</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Conversation Phrases -->
+                <div class="bg-blue-50 p-6 rounded-xl mt-6">
+                    <h3 class="text-xl font-bold mb-3 text-blue-800">Разговорные выражения (101-500)</h3>
+                    <ul class="space-y-2">
+                            <li><strong>Bugün hava nasıl?</strong> (Бугюн хава насыл?) - Какая сегодня погода?</li>
+                            <li><strong>Ne zaman başlıyoruz?</strong> (Не заман башлаёруз?) - Когда мы начинаем?</li>
+                            <li><strong>Bu araba çok hızlı.</strong> (Бу араба чок хызлы) - Эта машина очень быстрая.</li>
+                            <li><strong>Bir arkadaşım var.</strong> (Бир аркадашым вар) - У меня есть друг.</li>
+                            <li><strong>Bu restoranda yemek çok lezzetli.</strong> (Бу ресторанда йемек чок леззетли) - В этом ресторане еда очень вкусная.</li>
+                            <li><strong>Hastaneye gitmem gerekiyor.</strong> (Хастанейе гитмем герекиёр) - Мне нужно идти в больницу.</li>
+                            <li><strong>Bu kitap çok güzel.</strong> (Бу китап чок гюзель) - Эта книга очень хорошая.</li>
+                            <li><strong>Ne iş yapıyorsunuz?</strong> (Не иш япыёрусунуз?) - Кем вы работаете?</li>
+                            <li><strong>Kahve içmek istiyorum.</strong> (Кахве ичмек истёрум) - Я хочу выпить кофе.</li>
+                            <li><strong>Okula gidiyorum.</strong> (Окула гидиёрум) - Я иду в школу.</li>
+                            <li><strong>Ne düşünüyorsun?</strong> (Не дюшюнюёрусун?) - Что ты думаешь?</li>
+                            <li><strong>Bu problem için bir çözüm bulmalıyız.</strong> (Бу проблем ичин бир чёзум булмалыйыз) - Мы должны найти решение этой проблемы.</li>
+                            <li><strong>Gelecek hakkında konuşalım.</strong> (Геледжек хаккында конушалым) - Давай поговорим о будущем.</li>
+                            <li><strong>Onun hislerini anlıyorum.</strong> (Онун хисслерини анлыёрум) - Я понимаю его чувства.</li>
+                            <li><strong>Neden böyle oldu?</strong> (Неден бёйле олду?) - Почему это произошло?</li>
+                            <li><strong>Daha fazla bilgi almak için onu arayacağım.</strong> (Даха фазла билги алмак ичин ону араяджагым) - Я позвоню ему, чтобы получить больше информации.</li>
+                            <li><strong>Bu soruyu kim cevap verebilir?</strong> (Бу сорую ким джевап веребилир?) - Кто может ответить на этот вопрос?</li>
+                            <li><strong>Hayatımı değiştirmek istiyorum.</strong> (Хаятымы деиштирмек истиёрум) - Я хочу изменить свою жизнь.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level 3: Advanced (501-1500) -->
+        <div class="card w-full">
+            <div class="collapsible-header" onclick="toggleContent('content3')">
+                <h2 class="text-xl md:text-3xl font-semibold text-indigo-600">501-1500: Расширенный словарный запас</h2>
+                <span class="arrow text-3xl text-indigo-600 font-bold">&#9654;</span>
+            </div>
+            <div id="content3" class="collapsible-content">
+                <p class="text-sm text-center text-gray-500 mb-6">
+                    Слова для более детального общения, обсуждения абстрактных тем и выражения сложных идей.
+                </p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Words -->
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Слова</h3>
+                        <ul class="space-y-2">
+                            <li><strong>Ağırbaşlı</strong> (Аырбашлы) - серьезный, степенный</li>
+                            <li><strong>Bağımsız</strong> (Баымсыз) - независимый</li>
+                            <li><strong>Cesur</strong> (Джесур) - смелый</li>
+                            <li><strong>Değişim</strong> (Деишим) - изменение</li>
+                            <li><strong>Deneyim</strong> (Дениейим) - опыт</li>
+                            <li><strong>Dürüst</strong> (Дюрюст) - честный</li>
+                            <li><strong>Eğitim</strong> (Эйтим) - образование</li>
+                            <li><strong>Gelişmek</strong> (Гелишмек) - развиваться</li>
+                            <li><strong>Güvenmek</strong> (Гювенмек) - доверять</li>
+                            <li><strong>İhtimal</strong> (Ихтималь) - вероятность</li>
+                            <li><strong>Katılmak</strong> (Катылмак) - участвовать, присоединяться</li>
+                            <li><strong>Kültür</strong> (Кюльтюр) - культура</li>
+                            <li><strong>Mücadele</strong> (Мюджаделе) - борьба</li>
+                            <li><strong>Özgürlük</strong> (Озгюрлюк) - свобода</li>
+                            <li><strong>Sorumluluk</strong> (Сорумлулук) - ответственность</li>
+                            <li><strong>Toplum</strong> (Топлум) - общество</li>
+                            <li><strong>Yaratıcılık</strong> (Яратыджылык) - креативность</li>
+                            <li><strong>Yetişmek</strong> (Йетишмек) - достигать, расти</li>
+                            <li><strong>Zorluk</strong> (Зорлук) - трудность</li>
+                            <li><strong>Başarmak</strong> (Башармак) - достигать успеха</li>
+                            <li><strong>Etkilemek</strong> (Эткилемек) - влиять</li>
+                            <li><strong>İşbirliği</strong> (Ишбирлии) - сотрудничество</li>
+                            <li><strong>Karar vermek</strong> (Карар вермек) - принимать решение</li>
+                            <li><strong>Katkı sağlamak</strong> (Каткы саламаак) - вносить вклад</li>
+                            <li><strong>Önemli</strong> (Онемли) - важный</li>
+                            <li><strong>Karmaşık</strong> (Кармашык) - сложный, запутанный</li>
+                            <li><strong>Duyarlı</strong> (Дуярлы) - чуткий, отзывчивый</li>
+                            <li><strong>Fırsat</strong> (Фырсат) - возможность</li>
+                            <li><strong>Gelişim</strong> (Гелишим) - развитие</li>
+                            <li><strong>Hedef</strong> (Хедеф) - цель</li>
+                            <li><strong>Sonuç</strong> (Сонуч) - результат</li>
+                            <li><strong>Çaba</strong> (Чаба) - усилие</li>
+                            <li><strong>Uyum sağlamak</strong> (Уюм саламаак) - адаптироваться</li>
+                            <li><strong>Yetenek</strong> (Йетенек) - талант, способность</li>
+                            <li><strong>Gerekli</strong> (Герекли) - необходимый</li>
+                            <li><strong>İçten</strong> (Ичтен) - искренний</li>
+                            <li><strong>Duygusal</strong> (Дуйгусаль) - эмоциональный</li>
+                            <li><strong>Mantıklı</strong> (Мантыклы) - логичный</li>
+                            <li><strong>Önem</strong> (Онем) - важность</li>
+                            <li><strong>Uygulamak</strong> (Уйгуламак) - применять, внедрять</li>
+                            <li><strong>İletişim</strong> (Илетишим) - общение, связь</li>
+                            <li><strong>Bilinçli</strong> (Билинчли) - осознанный</li>
+                            <li><strong>Sürekli</strong> (Сюрекли) - постоянный</li>
+                            <li><strong>Zihinsel</strong> (Зихинсель) - умственный, психический</li>
+                            <li><strong>İfade etmek</strong> (Ифаде этмек) - выражать</li>
+                            <li><strong>Keşfetmek</strong> (Кещфетмек) - исследовать, открывать</li>
+                            <li><strong>Müzakere etmek</strong> (Мюзакере этмек) - вести переговоры</li>
+                            <li><strong>Saygı duymak</strong> (Сайгы дуймак) - уважать</li>
+                            <li><strong>Gerçek</strong> (Герчек) - правда, настоящий</li>
+                            <li><strong>Hayal</strong> (Хаяль) - фантазия, мечта</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Conversation Phrases -->
+                <div class="bg-blue-50 p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-3 text-blue-800">Разговорные выражения (501-1500)</h3>
+                    <ul class="space-y-2">
+                        <li><strong>Bu sorunu çözmek için birlikte çalışmalıyız.</strong> (Бу соруну чёзмек ичин бирликте чалышмалыйыз) - Мы должны работать вместе, чтобы решить эту проблему.</li>
+                        <li><strong>Daha iyi bir gelecek inşa etmek için çaba harcıyoruz.</strong> (Даха ийи бир геледжек инша этмек ичин чаба харчыёруз) - Мы прилагаем усилия, чтобы построить лучшее будущее.</li>
+                        <li><strong>Deneyimlerinizi paylaşır mısınız?</strong> (Дениейимлеринизи пайлашыр мысыныз?) - Не могли бы вы поделиться своим опытом?</li>
+                        <li><strong>Karar vermek benim için çok zor oldu.</strong> (Карар вермек беним ичин чок зор олду) - Мне было очень трудно принять решение.</li>
+                        <li><strong>Sorumluluk almaktan korkmayın.</strong> (Сорумлулук алматан коркмайын) - Не бойтесь брать на себя ответственность.</li>
+                        <li><strong>Bu fikir gerçekten yaratıcı.</strong> (Бу фикир герчектен яратыджы) - Эта идея действительно креативна.</li>
+                        <li><strong>Ona güvenebilirsin, o dürüst bir insan.</strong> (Она гювенебилирсин, о дюрюст бир инсан) - Ты можешь ему доверять, он честный человек.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // JavaScript for collapsible sections
+        function toggleContent(id) {
+            const content = document.getElementById(id);
+            const header = content.previousElementSibling;
+            const arrow = header.querySelector('.arrow');
+            
+            content.classList.toggle('active');
+            arrow.classList.toggle('rotate');
+        }
+    </script>
+</body>
+</html>
