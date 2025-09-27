@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Турецкие слова и выражения</title>
+    <title>Турецкий Алфавит и Словарь A1</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -19,9 +19,9 @@
         .card {
             background-color: #ffffff;
             border-radius: 1rem;
-            padding: 2rem;
+            padding: 1.5rem;
             box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
         .collapsible-header {
             cursor: pointer;
@@ -43,10 +43,10 @@
         .collapsible-content {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.5s ease-in-out;
+            transition: max-height 0.7s ease-in-out;
         }
         .collapsible-content.active {
-            max-height: 4000px; /* Increased for more content */
+            max-height: 12000px; /* Увеличено для вмещения всего списка А1 */
             padding-top: 1rem;
         }
         .arrow {
@@ -55,345 +55,361 @@
         .arrow.rotate {
             transform: rotate(90deg);
         }
+        .word-item {
+            display: grid;
+            grid-template-columns: 2fr 3fr 3fr; /* 3 колонки: тур, транскрипция, рус */
+            gap: 0.5rem;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 0.95rem; /* Немного уменьшен для мобильных */
+        }
+        .word-item:last-child {
+            border-bottom: none;
+        }
+        .word-item .turkish {
+            font-weight: 600;
+            color: #4338ca; /* Indigo 700 */
+        }
+        .word-item .pronunciation {
+            font-style: italic;
+            color: #16a34a; /* Green 600 */
+        }
+        .word-item .russian {
+            color: #475569; /* Slate 600 */
+        }
+        .grid-header {
+            display: grid;
+            grid-template-columns: 2fr 3fr 3fr;
+            gap: 0.5rem;
+            font-weight: 700;
+            color: #0c4a6e; /* Cyan 800 */
+            border-bottom: 2px solid #94a3b8;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive adjustments for mobile */
+        @media (max-width: 640px) {
+            .word-item {
+                grid-template-columns: 1fr 1fr; /* На мобильном: только турецкий и русский */
+            }
+            .word-item .pronunciation {
+                display: none; /* Скрываем транскрипцию на узких экранах, чтобы не перегружать */
+            }
+            .grid-header {
+                grid-template-columns: 1fr 1fr;
+            }
+            .grid-header span:nth-child(2) {
+                display: none; /* Скрываем заголовок "Чтение" */
+            }
+        }
     </style>
 </head>
 <body class="p-4 md:p-8">
 
     <div class="container mx-auto flex flex-col items-center">
         <!-- Main title -->
-        <h1 class="text-4xl md:text-5xl font-bold mb-4 text-center text-indigo-700">Самых распространенные турецкие слова и выражения</h1>
+        <h1 class="text-4xl md:text-5xl font-bold mb-4 text-center text-indigo-700">Турецкий Язык: Алфавит и Словарь A1</h1>
         <p class="text-lg text-center text-gray-600 mb-8">
-            Нажимайте на заголовок каждого уровня, чтобы увидеть список слов и выражений.
+            Нажмите на заголовок, чтобы развернуть раздел. Слова и фразы взяты из ваших фотографий и дополнены транскрипцией.
         </p>
 
-        <!-- Level 1: Basic (1-100) -->
+        <!-- Alphabet Section -->
         <div class="card w-full">
-            <div class="collapsible-header" onclick="toggleContent('content1')">
-                <h2 class="text-xl md:text-3xl font-semibold text-indigo-600">1-100: Базовый уровень (для туристов и новичков)</h2>
+            <div class="collapsible-header" onclick="toggleContent('content0')">
+                <h2 class="text-xl md:text-3xl font-semibold text-indigo-600">Турецкий алфавит</h2>
                 <span class="arrow text-3xl text-indigo-600 font-bold">&#9654;</span>
             </div>
-            <div id="content1" class="collapsible-content">
+            <div id="content0" class="collapsible-content">
                 <p class="text-sm text-center text-gray-500 mb-6">
-                    Самые важные слова и выражения для выживания и базового общения.
+                    Турецкий алфавит состоит из 29 букв. Буквы с точками и хвостиками читаются иначе!
                 </p>
-
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Nouns and Pronouns -->
-                    <div class="bg-gray-50 p-6 rounded-xl">
-                        <h3 class="text-xl font-bold mb-3 text-gray-800">Существительные и местоимения</h3>
-                        <ul class="space-y-2">
-                            <li><strong>Ben</strong> (Бен) - я</li>
-                            <li><strong>Sen</strong> (Сен) - ты</li>
-                            <li><strong>O</strong> (О) - он/она/оно</li>
-                            <li><strong>Biz</strong> (Биз) - мы</li>
-                            <li><strong>Siz</strong> (Сиз) - вы</li>
-                            <li><strong>Onlar</strong> (Онлар) - они</li>
-                            <li><strong>Ev</strong> (Эв) - дом</li>
-                            <li><strong>Su</strong> (Су) - вода</li>
-                            <li><strong>Ekmek</strong> (Экмек) - хлеб</li>
-                            <li><strong>Para</strong> (Пара) - деньги</li>
-                            <li><strong>Merhaba</strong> (Мерхаба) - привет/здравствуйте</li>
-                            <li><strong>Günaydın</strong> (Гюнайдын) - доброе утро</li>
-                            <li><strong>İyi akşamlar</strong> (Ийи акшамлар) - добрый вечер</li>
-                            <li><strong>Görüşürüz</strong> (Гёрюшюрюз) - увидимся (пока)</li>
-                            <li><strong>Evet</strong> (Эвет) - да</li>
-                            <li><strong>Hayır</strong> (Хаир) - нет</li>
-                            <li><strong>Lütfen</strong> (Лютфен) - пожалуйста</li>
-                            <li><strong>Teşekkür ederim</strong> (Тешеккюр эдерим) - спасибо</li>
-                            <li><strong>Afiyet olsun</strong> (Афийет олсун) - приятного аппетита</li>
-                        </ul>
-                    </div>
-    
-                    <!-- Verbs -->
-                    <div class="bg-gray-50 p-6 rounded-xl">
-                        <h3 class="text-xl font-bold mb-3 text-gray-800">Глаголы</h3>
-                        <ul class="space-y-2">
-                            <li><strong>Gitmek</strong> (Гитмек) - идти, уходить</li>
-                            <li><strong>Gelmek</strong> (Гельмек) - приходить, приезжать</li>
-                            <li><strong>Yapmak</strong> (Япмак) - делать</li>
-                            <li><strong>Bilmek</strong> (Бильмек) - знать</li>
-                            <li><strong>Sevmek</strong> (Севмек) - любить</li>
-                            <li><strong>İstiyorum</strong> (Истиёрум) - я хочу</li>
-                            <li><strong>Anlıyorum</strong> (Анлыёрум) - я понимаю</li>
-                            <li><strong>Konuşmak</strong> (Конушмак) - говорить</li>
-                            <li><strong>Yemek</strong> (Йемек) - есть (кушать)</li>
-                            <li><strong>İçmek</strong> (Ичмек) - пить</li>
-                        </ul>
-                    </div>
-    
-                    <!-- Adjectives and Adverbs -->
-                    <div class="bg-gray-50 p-6 rounded-xl">
-                        <h3 class="text-xl font-bold mb-3 text-gray-800">Прилагательные и наречия</h3>
-                        <ul class="space-y-2">
-                            <li><strong>İyi</strong> (Ийи) - хороший</li>
-                            <li><strong>Kötü</strong> (Кётю) - плохой</li>
-                            <li><strong>Büyük</strong> (Бюйюк) - большой</li>
-                            <li><strong>Küçük</strong> (Кючюк) - маленький</li>
-                            <li><strong>Yeni</strong> (Йени) - новый</li>
-                            <li><strong>Eski</strong> (Эски) - старый</li>
-                            <li><strong>Çok</strong> (Чок) - очень, много</li>
-                            <li><strong>Az</strong> (Аз) - мало</li>
-                            <li><strong>Şimdi</strong> (Шимди) - сейчас</li>
-                            <li><strong>Sonra</strong> (Сонра) - потом</li>
-                            <li><strong>Hızlı</strong> (Хызлы) - быстрый</li>
-                            <li><strong>Yavaş</strong> (Яваш) - медленный</li>
-                        </ul>
-                    </div>
-                </div>
-    
-                <!-- Conversation Phrases -->
-                <div class="bg-blue-50 p-6 rounded-xl mt-6">
-                    <h3 class="text-xl font-bold mb-3 text-blue-800">Разговорные выражения (1-100)</h3>
-                    <ul class="space-y-2">
-                        <li><strong>Merhaba, nasılsınız?</strong> (Мерхаба, насылсыныз?) - Здравствуйте, как ваши дела?</li>
-                        <li><strong>İyiyim, teşekkür ederim.</strong> (Ийим, тешеккюр эдерим) - Я хорошо, спасибо.</li>
-                        <li><strong>Adınız ne?</strong> (Адыныз не?) - Как вас зовут?</li>
-                        <li><strong>Benim adım...</strong> (Беним адым...) - Меня зовут...</li>
-                        <li><strong>Sizinki kaç para?</strong> (Сизинки кач пара?) - Сколько это стоит?</li>
-                        <li><strong>Nereden geliyorsunuz?</strong> (Нереден гелиёрусунуз?) - Откуда вы?</li>
-                        <li><strong>Nereye gidiyorsunuz?</strong> (Нерейе гидиёрусунуз?) - Куда вы идете?</li>
-                        <li><strong>Yardım edin, lütfen.</strong> (Ярдым эдин, лютфен) - Помогите, пожалуйста.</li>
-                        <li><strong>Türkçe bilmiyorum.</strong> (Тюркче бильмиёрум) - Я не знаю турецкий.</li>
-                        <li><strong>Bir fincan çay/kahve, lütfen.</strong> (Бир финджан чай/кахве, лютфен) - Чашку чая/кофе, пожалуйста.</li>
-                    </ul>
+                <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-4 text-sm md:text-base">
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>A, a</strong> - а</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>B, b</strong> - бэ</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>C, c</strong> - дже (как "дж")</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>Ç, ç</strong> - че (как "ч")</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>D, d</strong> - дэ</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>E, e</strong> - э</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>F, f</strong> - фэ</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>G, g</strong> - гэ</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>Ğ, ğ</strong> - юмшак ге (удлиняет гласную)</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>H, h</strong> - хэ (легкий выдох)</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>I, ı</strong> - ы (без точки)</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>İ, i</strong> - и (с точкой)</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>J, j</strong> - же</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>K, k</strong> - кэ</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>L, l</strong> - лэ</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>M, m</strong> - мэ</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>N, n</strong> - нэ</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>O, o</strong> - о</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>Ö, ö</strong> - о (как "ё")</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>P, p</strong> - пэ</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>R, r</strong> - рэ</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>S, s</strong> - сэ</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>Ş, ş</strong> - ше (как "ш")</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>T, t</strong> - тэ</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>U, u</strong> - у</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>Ü, ü</strong> - у (как "ю")</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>V, v</strong> - вэ</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>Y, y</strong> - йе</div>
+                    <div class="p-3 bg-gray-100 rounded-lg text-center"><strong>Z, z</strong> - зэ</div>
                 </div>
             </div>
         </div>
 
-        <!-- Level 2: Intermediate (101-500) -->
+        <!-- A1 Section: Combined Vocabulary from Photos -->
         <div class="card w-full">
-            <div class="collapsible-header" onclick="toggleContent('content2')">
-                <h2 class="text-xl md:text-3xl font-semibold text-indigo-600">101-500: Повседневный словарный запас</h2>
+            <div class="collapsible-header" onclick="toggleContent('contentA1')">
+                <h2 class="text-xl md:text-3xl font-semibold text-indigo-600">A1: Слова и Фразы с Фотографий</h2>
                 <span class="arrow text-3xl text-indigo-600 font-bold">&#9654;</span>
             </div>
-            <div id="content2" class="collapsible-content">
+            <div id="contentA1" class="collapsible-content">
                 <p class="text-sm text-center text-gray-500 mb-6">
-                    Слова, необходимые для повседневного общения.
+                    Турецкое слово / Чтение (Транскрипция) / Перевод на русский.
                 </p>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Nouns -->
-                    <div class="bg-gray-50 p-6 rounded-xl">
-                        <h3 class="text-xl font-bold mb-3 text-gray-800">Существительные</h3>
-                        <ul class="space-y-2">
-                            <li><strong>Aile</strong> (Аиле) - семья</li>
-                            <li><strong>Arkadaş</strong> (Аркадаш) - друг</li>
-                            <li><strong>Hava</strong> (Хава) - погода</li>
-                            <li><strong>Zaman</strong> (Заман) - время</li>
-                            <li><strong>Şehir</strong> (Шехир) - город</li>
-                            <li><strong>Cadde</strong> (Джадде) - улица</li>
-                            <li><strong>Araba</strong> (Араба) - машина</li>
-                            <li><strong>Tren</strong> (Трен) - поезд</li>
-                            <li><strong>Uçak</strong> (Учак) - самолет</li>
-                            <li><strong>Saat</strong> (Саат) - час, часы</li>
-                            <li><strong>Telefon</strong> (Телефон) - телефон</li>
-                            <li><strong>Kitap</strong> (Китап) - книга</li>
-                            <li><strong>Okul</strong> (Окул) - школа</li>
-                            <li><strong>İş</strong> (Иш) - работа</li>
-                            <li><strong>Market</strong> (Маркет) - магазин, рынок</li>
-                            <li><strong>Restoran</strong> (Ресторан) - ресторан</li>
-                            <li><strong>Banka</strong> (Банка) - банк</li>
-                            <li><strong>Hastane</strong> (Хастане) - больница</li>
-                            <li><strong>Müze</strong> (Мюзе) - музей</li>
-                            <li><strong>Yol</strong> (Йол) - дорога</li>
-                            <li><strong>Kapı</strong> (Капы) - дверь</li>
-                            <li><strong>Pencere</strong> (Пенджере) - окно</li>
-                            <li><strong>Masa</strong> (Маса) - стол</li>
-                            <li><strong>Sandalye</strong> (Сандалье) - стул</li>
-                            <li><strong>Oda</strong> (Ода) - комната</li>
-                            <li><strong>Düşünmek</strong> (Дюшюнмек) - думать</li>
-                            <li><strong>Hissetmek</strong> (Хисметмек) - чувствовать</li>
-                            <li><strong>Gülmek</strong> (Гюльмек) - смеяться</li>
-                            <li><strong>Ağlamak</strong> (Ааламак) - плакать</li>
-                            <li><strong>Beklemek</strong> (Беклемек) - ждать</li>
-                            <li><strong>Hazırlamak</strong> (Хазырламак) - готовить</li>
-                            <li><strong>Değişmek</strong> (Деишмек) - меняться</li>
-                            <li><strong>Kullanmak</strong> (Кулланмак) - использовать</li>
-                            <li><strong>Anlatmak</strong> (Анлатмак) - объяснять, рассказывать</li>
-                            <li><strong>Sormak</strong> (Сормак) - спрашивать</li>
-                            <li><strong>Cevap vermek</strong> (Джевап вермек) - отвечать</li>
-                            <li><strong>Eğlenmek</strong> (Эленмек) - веселиться</li>
-                            <li><strong>Hayat</strong> (Хаят) - жизнь</li>
-                            <li><strong>Ölüm</strong> (Олюм) - смерть</li>
-                            <li><strong>Sevgi</strong> (Севги) - любовь</li>
-                            <li><strong>Nefret</strong> (Нефрет) - ненависть</li>
-                            <li><strong>Rüya</strong> (Рюя) - мечта, сон</li>
-                            <li><strong>Bilim</strong> (Билим) - наука</li>
-                            <li><strong>Sanat</strong> (Санат) - искусство</li>
-                            <li><strong>Politika</strong> (Политика) - политика</li>
-                            <li><strong>Ekonomi</strong> (Экономи) - экономика</li>
-                            <li><strong>Tarih</strong> (Тарих) - история</li>
-                            <li><strong>Gelecek</strong> (Геледжек) - будущее</li>
-                            <li><strong>Geçmiş</strong> (Гечмиш) - прошлое</li>
-                            <li><strong>Yardım</strong> (Ярдым) - помощь</li>
-                            <li><strong>Problem</strong> (Проблем) - проблема</li>
-                            <li><strong>Çözüm</strong> (Чёзум) - решение</li>
-                            <li><strong>Neden</strong> (Неден) - причина</li>
-                            <li><strong>Sonuç</strong> (Сонуч) - результат</li>
-                            <li><strong>Fikir</strong> (Фикир) - идея</li>
-                            <li><strong>His</strong> (Хис) - чувство</li>
-                            <li><strong>Duygu</strong> (Дуйгу) - эмоция</li>
-                        </ul>
-                    </div>
-                    <!-- Verbs -->
-                    <div class="bg-gray-50 p-6 rounded-xl">
-                        <h3 class="text-xl font-bold mb-3 text-gray-800">Глаголы</h3>
-                        <ul class="space-y-2">
-                            <li><strong>Görmek</strong> (Гёрмек) - видеть</li>
-                            <li><strong>Almak</strong> (Алмак) - брать, покупать</li>
-                            <li><strong>Vermemek</strong> (Вермек) - давать</li>
-                            <li><strong>Bulmak</strong> (Булмак) - находить</li>
-                            <li><strong>Aramak</strong> (Арамак) - искать, звонить</li>
-                            <li><strong>Başlamak</strong> (Башламак) - начинать</li>
-                            <li><strong>Bitmek</strong> (Битмек) - заканчиваться</li>
-                            <li><strong>Öğrenmek</strong> (Эренмек) - учиться</li>
-                            <li><strong>Çalışmak</strong> (Чалышмак) - работать</li>
-                            <li><strong>Oynamak</strong> (Ойнамак) - играть</li>
-                            <li><strong>Dinlemek</strong> (Динлемек) - слушать</li>
-                            <li><strong>Yazmak</strong> (Язмак) - писать</li>
-                            <li><strong>Okumak</strong> (Окумак) - читать</li>
-                            <li><strong>Seyretmek</strong> (Сейретмек) - смотреть (ТВ, кино)</li>
-                        </ul>
-                    </div>
-                    <!-- Adjectives and Adverbs -->
-                    <div class="bg-gray-50 p-6 rounded-xl">
-                        <h3 class="text-xl font-bold mb-3 text-gray-800">Прилагательные и наречия</h3>
-                        <ul class="space-y-2">
-                            <li><strong>Zor</strong> (Зор) - трудный</li>
-                            <li><strong>Kolay</strong> (Колай) - легкий</li>
-                            <li><strong>Güzel</strong> (Гюзель) - красивый</li>
-                            <li><strong>Çirkin</strong> (Чиркин) - некрасивый</li>
-                            <li><strong>Sıcak</strong> (Сыджак) - горячий, теплый</li>
-                            <li><strong>Soğuk</strong> (Соук) - холодный</li>
-                            <li><strong>Doğru</strong> (Доуру) - правильный</li>
-                            <li><strong>Yanlış</strong> (Янлыш) - неправильный</li>
-                            <li><strong>Mutlu</strong> (Мутлу) - счастливый</li>
-                            <li><strong>Üzgün</strong> (Узгюн) - грустный</li>
-                            <li><strong>Genç</strong> (Генч) - молодой</li>
-                            <li><strong>Yaşlı</strong> (Яшлы) - старый</li>
-                            <li><strong>Uzun</strong> (Узун) - длинный, высокий</li>
-                            <li><strong>Kısa</strong> (Кыса) - короткий</li>
-                            <li><strong>Yakın</strong> (Якын) - близкий</li>
-                            <li><strong>Uzak</strong> (Узак) - далекий</li>
-                            <li><strong>Dün</strong> (Дюн) - вчера</li>
-                            <li><strong>Bugün</strong> (Бугюн) - сегодня</li>
-                            <li><strong>Yarın</strong> (Ярын) - завтра</li>
-                        </ul>
-                    </div>
-                </div>
-                <!-- Conversation Phrases -->
-                <div class="bg-blue-50 p-6 rounded-xl mt-6">
-                    <h3 class="text-xl font-bold mb-3 text-blue-800">Разговорные выражения (101-500)</h3>
-                    <ul class="space-y-2">
-                            <li><strong>Bugün hava nasıl?</strong> (Бугюн хава насыл?) - Какая сегодня погода?</li>
-                            <li><strong>Ne zaman başlıyoruz?</strong> (Не заман башлаёруз?) - Когда мы начинаем?</li>
-                            <li><strong>Bu araba çok hızlı.</strong> (Бу араба чок хызлы) - Эта машина очень быстрая.</li>
-                            <li><strong>Bir arkadaşım var.</strong> (Бир аркадашым вар) - У меня есть друг.</li>
-                            <li><strong>Bu restoranda yemek çok lezzetli.</strong> (Бу ресторанда йемек чок леззетли) - В этом ресторане еда очень вкусная.</li>
-                            <li><strong>Hastaneye gitmem gerekiyor.</strong> (Хастанейе гитмем герекиёр) - Мне нужно идти в больницу.</li>
-                            <li><strong>Bu kitap çok güzel.</strong> (Бу китап чок гюзель) - Эта книга очень хорошая.</li>
-                            <li><strong>Ne iş yapıyorsunuz?</strong> (Не иш япыёрусунуз?) - Кем вы работаете?</li>
-                            <li><strong>Kahve içmek istiyorum.</strong> (Кахве ичмек истёрум) - Я хочу выпить кофе.</li>
-                            <li><strong>Okula gidiyorum.</strong> (Окула гидиёрум) - Я иду в школу.</li>
-                            <li><strong>Ne düşünüyorsun?</strong> (Не дюшюнюёрусун?) - Что ты думаешь?</li>
-                            <li><strong>Bu problem için bir çözüm bulmalıyız.</strong> (Бу проблем ичин бир чёзум булмалыйыз) - Мы должны найти решение этой проблемы.</li>
-                            <li><strong>Gelecek hakkında konuşalım.</strong> (Геледжек хаккында конушалым) - Давай поговорим о будущем.</li>
-                            <li><strong>Onun hislerini anlıyorum.</strong> (Онун хисслерини анлыёрум) - Я понимаю его чувства.</li>
-                            <li><strong>Neden böyle oldu?</strong> (Неден бёйле олду?) - Почему это произошло?</li>
-                            <li><strong>Daha fazla bilgi almak için onu arayacağım.</strong> (Даха фазла билги алмак ичин ону араяджагым) - Я позвоню ему, чтобы получить больше информации.</li>
-                            <li><strong>Bu soruyu kim cevap verebilir?</strong> (Бу сорую ким джевап веребилир?) - Кто может ответить на этот вопрос?</li>
-                            <li><strong>Hayatımı değiştirmek istiyorum.</strong> (Хаятымы деиштирмек истиёрум) - Я хочу изменить свою жизнь.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
 
-        <!-- Level 3: Advanced (501-1500) -->
-        <div class="card w-full">
-            <div class="collapsible-header" onclick="toggleContent('content3')">
-                <h2 class="text-xl md:text-3xl font-semibold text-indigo-600">501-1500: Расширенный словарный запас</h2>
-                <span class="arrow text-3xl text-indigo-600 font-bold">&#9654;</span>
-            </div>
-            <div id="content3" class="collapsible-content">
-                <p class="text-sm text-center text-gray-500 mb-6">
-                    Слова для более детального общения, обсуждения абстрактных тем и выражения сложных идей.
-                </p>
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Words -->
+                    
+                    <!-- Section 1: Simple Words (İlk Sözcükler) -->
                     <div class="bg-gray-50 p-6 rounded-xl">
-                        <h3 class="text-xl font-bold mb-3 text-gray-800">Слова</h3>
-                        <ul class="space-y-2">
-                            <li><strong>Ağırbaşlı</strong> (Аырбашлы) - серьезный, степенный</li>
-                            <li><strong>Bağımsız</strong> (Баымсыз) - независимый</li>
-                            <li><strong>Cesur</strong> (Джесур) - смелый</li>
-                            <li><strong>Değişim</strong> (Деишим) - изменение</li>
-                            <li><strong>Deneyim</strong> (Дениейим) - опыт</li>
-                            <li><strong>Dürüst</strong> (Дюрюст) - честный</li>
-                            <li><strong>Eğitim</strong> (Эйтим) - образование</li>
-                            <li><strong>Gelişmek</strong> (Гелишмек) - развиваться</li>
-                            <li><strong>Güvenmek</strong> (Гювенмек) - доверять</li>
-                            <li><strong>İhtimal</strong> (Ихтималь) - вероятность</li>
-                            <li><strong>Katılmak</strong> (Катылмак) - участвовать, присоединяться</li>
-                            <li><strong>Kültür</strong> (Кюльтюр) - культура</li>
-                            <li><strong>Mücadele</strong> (Мюджаделе) - борьба</li>
-                            <li><strong>Özgürlük</strong> (Озгюрлюк) - свобода</li>
-                            <li><strong>Sorumluluk</strong> (Сорумлулук) - ответственность</li>
-                            <li><strong>Toplum</strong> (Топлум) - общество</li>
-                            <li><strong>Yaratıcılık</strong> (Яратыджылык) - креативность</li>
-                            <li><strong>Yetişmek</strong> (Йетишмек) - достигать, расти</li>
-                            <li><strong>Zorluk</strong> (Зорлук) - трудность</li>
-                            <li><strong>Başarmak</strong> (Башармак) - достигать успеха</li>
-                            <li><strong>Etkilemek</strong> (Эткилемек) - влиять</li>
-                            <li><strong>İşbirliği</strong> (Ишбирлии) - сотрудничество</li>
-                            <li><strong>Karar vermek</strong> (Карар вермек) - принимать решение</li>
-                            <li><strong>Katkı sağlamak</strong> (Каткы саламаак) - вносить вклад</li>
-                            <li><strong>Önemli</strong> (Онемли) - важный</li>
-                            <li><strong>Karmaşık</strong> (Кармашык) - сложный, запутанный</li>
-                            <li><strong>Duyarlı</strong> (Дуярлы) - чуткий, отзывчивый</li>
-                            <li><strong>Fırsat</strong> (Фырсат) - возможность</li>
-                            <li><strong>Gelişim</strong> (Гелишим) - развитие</li>
-                            <li><strong>Hedef</strong> (Хедеф) - цель</li>
-                            <li><strong>Sonuç</strong> (Сонуч) - результат</li>
-                            <li><strong>Çaba</strong> (Чаба) - усилие</li>
-                            <li><strong>Uyum sağlamak</strong> (Уюм саламаак) - адаптироваться</li>
-                            <li><strong>Yetenek</strong> (Йетенек) - талант, способность</li>
-                            <li><strong>Gerekli</strong> (Герекли) - необходимый</li>
-                            <li><strong>İçten</strong> (Ичтен) - искренний</li>
-                            <li><strong>Duygusal</strong> (Дуйгусаль) - эмоциональный</li>
-                            <li><strong>Mantıklı</strong> (Мантыклы) - логичный</li>
-                            <li><strong>Önem</strong> (Онем) - важность</li>
-                            <li><strong>Uygulamak</strong> (Уйгуламак) - применять, внедрять</li>
-                            <li><strong>İletişim</strong> (Илетишим) - общение, связь</li>
-                            <li><strong>Bilinçli</strong> (Билинчли) - осознанный</li>
-                            <li><strong>Sürekli</strong> (Сюрекли) - постоянный</li>
-                            <li><strong>Zihinsel</strong> (Зихинсель) - умственный, психический</li>
-                            <li><strong>İfade etmek</strong> (Ифаде этмек) - выражать</li>
-                            <li><strong>Keşfetmek</strong> (Кещфетмек) - исследовать, открывать</li>
-                            <li><strong>Müzakere etmek</strong> (Мюзакере этмек) - вести переговоры</li>
-                            <li><strong>Saygı duymak</strong> (Сайгы дуймак) - уважать</li>
-                            <li><strong>Gerçek</strong> (Герчек) - правда, настоящий</li>
-                            <li><strong>Hayal</strong> (Хаяль) - фантазия, мечта</li>
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Простые слова</h3>
+                        <div class="grid-header"><span>ТУР.</span><span class="hidden sm:inline">ЧТЕНИЕ</span><span>РУС.</span></div>
+                        <ul class="space-y-1">
+                            <li class="word-item"><span class="turkish">ben</span> <span class="pronunciation">бен</span> <span class="russian">я</span></li>
+                            <li class="word-item"><span class="turkish">iyi</span> <span class="pronunciation">ийи</span> <span class="russian">хорошо, хороший</span></li>
+                            <li class="word-item"><span class="turkish">tamam</span> <span class="pronunciation">тамам</span> <span class="russian">ладно, хорошо</span></li>
+                            <li class="word-item"><span class="turkish">sen</span> <span class="pronunciation">сен</span> <span class="russian">ты</span></li>
+                            <li class="word-item"><span class="turkish">var</span> <span class="pronunciation">вар</span> <span class="russian">есть (имеется)</span></li>
+                            <li class="word-item"><span class="turkish">yok</span> <span class="pronunciation">йок</span> <span class="russian">нет (отсутствует)</span></li>
+                            <li class="word-item"><span class="turkish">evet</span> <span class="pronunciation">эвет</span> <span class="russian">да</span></li>
+                            <li class="word-item"><span class="turkish">hayır</span> <span class="pronunciation">хаир</span> <span class="russian">нет</span></li>
                         </ul>
                     </div>
-                </div>
-                <!-- Conversation Phrases -->
-                <div class="bg-blue-50 p-6 rounded-xl">
-                    <h3 class="text-xl font-bold mb-3 text-blue-800">Разговорные выражения (501-1500)</h3>
-                    <ul class="space-y-2">
-                        <li><strong>Bu sorunu çözmek için birlikte çalışmalıyız.</strong> (Бу соруну чёзмек ичин бирликте чалышмалыйыз) - Мы должны работать вместе, чтобы решить эту проблему.</li>
-                        <li><strong>Daha iyi bir gelecek inşa etmek için çaba harcıyoruz.</strong> (Даха ийи бир геледжек инша этмек ичин чаба харчыёруз) - Мы прилагаем усилия, чтобы построить лучшее будущее.</li>
-                        <li><strong>Deneyimlerinizi paylaşır mısınız?</strong> (Дениейимлеринизи пайлашыр мысыныз?) - Не могли бы вы поделиться своим опытом?</li>
-                        <li><strong>Karar vermek benim için çok zor oldu.</strong> (Карар вермек беним ичин чок зор олду) - Мне было очень трудно принять решение.</li>
-                        <li><strong>Sorumluluk almaktan korkmayın.</strong> (Сорумлулук алматан коркмайын) - Не бойтесь брать на себя ответственность.</li>
-                        <li><strong>Bu fikir gerçekten yaratıcı.</strong> (Бу фикир герчектен яратыджы) - Эта идея действительно креативна.</li>
-                        <li><strong>Ona güvenebilirsin, o dürüst bir insan.</strong> (Она гювенебилирсин, о дюрюст бир инсан) - Ты можешь ему доверять, он честный человек.</li>
-                    </ul>
+
+                    <!-- Section 2: Personal Pronouns (Şahıs Zamiri) -->
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Местоимения (Личные)</h3>
+                        <div class="grid-header"><span>ТУР.</span><span class="hidden sm:inline">ЧТЕНИЕ</span><span>РУС.</span></div>
+                        <ul class="space-y-1">
+                            <li class="word-item"><span class="turkish">Kim?</span> <span class="pronunciation">Ким?</span> <span class="russian">Кто?</span></li>
+                            <li class="word-item"><span class="turkish">ben</span> <span class="pronunciation">бен</span> <span class="russian">я</span></li>
+                            <li class="word-item"><span class="turkish">sen</span> <span class="pronunciation">сен</span> <span class="russian">ты</span></li>
+                            <li class="word-item"><span class="turkish">o</span> <span class="pronunciation">о</span> <span class="russian">он, она, оно</span></li>
+                            <li class="word-item"><span class="turkish">biz</span> <span class="pronunciation">биз</span> <span class="russian">мы</span></li>
+                            <li class="word-item"><span class="turkish">siz</span> <span class="pronunciation">сиз</span> <span class="russian">вы</span></li>
+                            <li class="word-item"><span class="turkish">onlar</span> <span class="pronunciation">онлар</span> <span class="russian">они</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Section 3: Possessive Pronouns (İyelik Zamiri) -->
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Местоимения (Притяжательные)</h3>
+                        <div class="grid-header"><span>ТУР.</span><span class="hidden sm:inline">ЧТЕНИЕ</span><span>РУС.</span></div>
+                        <ul class="space-y-1">
+                            <li class="word-item"><span class="turkish">Kimin?</span> <span class="pronunciation">Кимин?</span> <span class="russian">Чей?</span></li>
+                            <li class="word-item"><span class="turkish">Benim</span> <span class="pronunciation">Беним</span> <span class="russian">мой, моя, мое</span></li>
+                            <li class="word-item"><span class="turkish">Senin</span> <span class="pronunciation">Сенин</span> <span class="russian">твой, твоя, твое</span></li>
+                            <li class="word-item"><span class="turkish">Onun</span> <span class="pronunciation">Онун</span> <span class="russian">его, ее</span></li>
+                            <li class="word-item"><span class="turkish">Bizim</span> <span class="pronunciation">Бизим</span> <span class="russian">наш, наша, наше</span></li>
+                            <li class="word-item"><span class="turkish">Sizin</span> <span class="pronunciation">Сизин</span> <span class="russian">ваш, ваша, ваше</span></li>
+                            <li class="word-item"><span class="turkish">Onların</span> <span class="pronunciation">Онларын</span> <span class="russian">их</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Section 4: Greetings (Приветствия) -->
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Приветствия и вежливость</h3>
+                        <div class="grid-header"><span>ТУР.</span><span class="hidden sm:inline">ЧТЕНИЕ</span><span>РУС.</span></div>
+                        <ul class="space-y-1">
+                            <li class="word-item"><span class="turkish">Selam!</span> <span class="pronunciation">Селам!</span> <span class="russian">Привет!</span></li>
+                            <li class="word-item"><span class="turkish">Merhaba!</span> <span class="pronunciation">Мерхаба!</span> <span class="russian">Здравствуйте!</span></li>
+                            <li class="word-item"><span class="turkish">Günaydın!</span> <span class="pronunciation">Гюнайдын!</span> <span class="russian">Доброе утро!</span></li>
+                            <li class="word-item"><span class="turkish">İyi günler!</span> <span class="pronunciation">Ийи гюнлер!</span> <span class="russian">Добрый день!</span></li>
+                            <li class="word-item"><span class="turkish">Tünaydın!</span> <span class="pronunciation">Тюнайдын!</span> <span class="russian">Добрый день! (после 12.00)</span></li>
+                            <li class="word-item"><span class="turkish">İyi akşamlar!</span> <span class="pronunciation">Ийи акшамлар!</span> <span class="russian">Добрый вечер!</span></li>
+                            <li class="word-item"><span class="turkish">Nasılsın?</span> <span class="pronunciation">Насылсын?</span> <span class="russian">Как поживаешь?</span></li>
+                            <li class="word-item"><span class="turkish">İyiyim</span> <span class="pronunciation">Ийим</span> <span class="russian">Я - хорошо</span></li>
+                            <li class="word-item"><span class="turkish">Teşekkürler</span> <span class="pronunciation">Тешеккюрлер</span> <span class="russian">Спасибо</span></li>
+                            <li class="word-item"><span class="turkish">Nasılsınız?</span> <span class="pronunciation">Насылсыныз?</span> <span class="russian">Как Вы поживаете? (вежливое)</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Section 5: Essential Nouns (Существительные) -->
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Важные существительные</h3>
+                        <div class="grid-header"><span>ТУР.</span><span class="hidden sm:inline">ЧТЕНИЕ</span><span>РУС.</span></div>
+                        <ul class="space-y-1">
+                            <li class="word-item"><span class="turkish">kitap</span> <span class="pronunciation">китап</span> <span class="russian">книга</span></li>
+                            <li class="word-item"><span class="turkish">masa</span> <span class="pronunciation">маса</span> <span class="russian">стол</span></li>
+                            <li class="word-item"><span class="turkish">ev</span> <span class="pronunciation">эв</span> <span class="russian">дом</span></li>
+                            <li class="word-item"><span class="turkish">çiçek</span> <span class="pronunciation">чичек</span> <span class="russian">цветок</span></li>
+                            <li class="word-item"><span class="turkish">sandalye</span> <span class="pronunciation">сандалье</span> <span class="russian">стул</span></li>
+                            <li class="word-item"><span class="turkish">bardak</span> <span class="pronunciation">бардак</span> <span class="russian">стакан</span></li>
+                            <li class="word-item"><span class="turkish">otobüs</span> <span class="pronunciation">отобюс</span> <span class="russian">автобус</span></li>
+                            <li class="word-item"><span class="turkish">metro</span> <span class="pronunciation">метро</span> <span class="russian">метро</span></li>
+                            <li class="word-item"><span class="turkish">durak</span> <span class="pronunciation">дурак</span> <span class="russian">остановка</span></li>
+                            <li class="word-item"><span class="turkish">tabak</span> <span class="pronunciation">табак</span> <span class="russian">тарелка</span></li>
+                            <li class="word-item"><span class="turkish">bilgisayar</span> <span class="pronunciation">бильгисайар</span> <span class="russian">компьютер</span></li>
+                            <li class="word-item"><span class="turkish">para</span> <span class="pronunciation">пара</span> <span class="russian">деньги</span></li>
+                            <li class="word-item"><span class="turkish">cüzdan</span> <span class="pronunciation">джюздан</span> <span class="russian">кошелек</span></li>
+                            <li class="word-item"><span class="turkish">saat</span> <span class="pronunciation">саат</span> <span class="russian">часы, время</span></li>
+                        </ul>
+                    </div>
+    
+                    <!-- Section 6: Question Words (Soru Zamirleri) -->
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Основные вопросы</h3>
+                        <div class="grid-header"><span>ТУР.</span><span class="hidden sm:inline">ЧТЕНИЕ</span><span>РУС.</span></div>
+                        <ul class="space-y-1">
+                            <li class="word-item"><span class="turkish">Kim?</span> <span class="pronunciation">Ким?</span> <span class="russian">Кто?</span></li>
+                            <li class="word-item"><span class="turkish">Ne?</span> <span class="pronunciation">Нэ?</span> <span class="russian">Что?</span></li>
+                            <li class="word-item"><span class="turkish">Ne zaman?</span> <span class="pronunciation">Нэ заман?</span> <span class="russian">Когда?</span></li>
+                            <li class="word-item"><span class="turkish">nasıl yapcaz?</span> <span class="pronunciation">насыл япджаз?</span> <span class="russian">как будем делать?</span></li>
+                            <li class="word-item"><span class="turkish">Neden?</span> <span class="pronunciation">Нэден?</span> <span class="russian">Почему?</span></li>
+                            <li class="word-item"><span class="turkish">Nerede?</span> <span class="pronunciation">Нэрэдэ?</span> <span class="russian">Где?</span></li>
+                            <li class="word-item"><span class="turkish">Niçin?</span> <span class="pronunciation">Ничин? (не ичин)</span> <span class="russian">Для чего? Зачем?</span></li>
+                            <li class="word-item"><span class="turkish">Kaç?</span> <span class="pronunciation">Кач?</span> <span class="russian">Сколько?</span></li>
+                        </ul>
+                    </div>
+    
+                    <!-- Section 7: Demonstrative Pronouns & Plurals (Указательные и Множественное число) -->
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Указательные местоимения и Множ. число</h3>
+                        <div class="grid-header"><span>ТУР.</span><span class="hidden sm:inline">ЧТЕНИЕ</span><span>РУС.</span></div>
+                        <ul class="space-y-1">
+                            <li class="word-item"><span class="turkish">bu</span> <span class="pronunciation">бу</span> <span class="russian">эта, этот, эти (близко)</span></li>
+                            <li class="word-item"><span class="turkish">şu</span> <span class="pronunciation">шу</span> <span class="russian">вон эта, этот, эти (чуть поодаль)</span></li>
+                            <li class="word-item"><span class="turkish">o</span> <span class="pronunciation">о</span> <span class="russian">та, тот, те (далеко)</span></li>
+                            <li class="word-item"><span class="turkish">-lar / -ler</span> <span class="pronunciation">-лар / -лер</span> <span class="russian">множественное число</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Section 8: Introduction Phrases (Знакомство) -->
+                    <div class="bg-gray-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Знакомство (Tanışma)</h3>
+                        <div class="grid-header"><span>ТУР.</span><span class="hidden sm:inline">ЧТЕНИЕ</span><span>РУС.</span></div>
+                        <ul class="space-y-1">
+                            <li class="word-item"><span class="turkish">Senin adın ne?</span> <span class="pronunciation">Сенин адын нэ?</span> <span class="russian">Как тебя зовут?</span></li>
+                            <li class="word-item"><span class="turkish">Yaşın kaç?</span> <span class="pronunciation">Йашын кач?</span> <span class="russian">Сколько тебе лет?</span></li>
+                            <li class="word-item"><span class="turkish">Benim adım ...</span> <span class="pronunciation">Беним адым ...</span> <span class="russian">Меня зовут ...</span></li>
+                            <li class="word-item"><span class="turkish">Yaşım ... (let)</span> <span class="pronunciation">Йашым ... (лет)</span> <span class="russian">Мне ... (лет)</span></li>
+                            <li class="word-item"><span class="turkish">Adınız ne?</span> <span class="pronunciation">Адыныз нэ?</span> <span class="russian">Как Вас зовут? (вежл.)</span></li>
+                            <li class="word-item"><span class="turkish">Kaç yaşındasınız?</span> <span class="pronunciation">Кач йашындасыныз?</span> <span class="russian">Сколько Вам лет? (вежл.)</span></li>
+                            <li class="word-item"><span class="turkish">Memnun oldum.</span> <span class="pronunciation">Мемнун олдум.</span> <span class="russian">Рад/а знакомству.</span></li>
+                            <li class="word-item"><span class="turkish">Ben de</span> <span class="pronunciation">Бен дэ</span> <span class="russian">И я (тоже рад)</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Section 9: Numerals (Числа) - NEW -->
+                    <div class="bg-indigo-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-indigo-700">Числа (Sayılar)</h3>
+                        <div class="grid-header"><span>ТУР.</span><span class="hidden sm:inline">ЧТЕНИЕ</span><span>РУС.</span></div>
+                        <ul class="space-y-1">
+                            <li class="word-item"><span class="turkish">sıfır</span> <span class="pronunciation">сыфыр</span> <span class="russian">ноль</span></li>
+                            <li class="word-item"><span class="turkish">bir</span> <span class="pronunciation">бир</span> <span class="russian">один</span></li>
+                            <li class="word-item"><span class="turkish">iki</span> <span class="pronunciation">ики</span> <span class="russian">два</span></li>
+                            <li class="word-item"><span class="turkish">üç</span> <span class="pronunciation">уч</span> <span class="russian">три</span></li>
+                            <li class="word-item"><span class="turkish">dört</span> <span class="pronunciation">дорт</span> <span class="russian">четыре</span></li>
+                            <li class="word-item"><span class="turkish">beş</span> <span class="pronunciation">беш</span> <span class="russian">пять</span></li>
+                            <li class="word-item"><span class="turkish">altı</span> <span class="pronunciation">алты</span> <span class="russian">шесть</span></li>
+                            <li class="word-item"><span class="turkish">yedi</span> <span class="pronunciation">йеди</span> <span class="russian">семь</span></li>
+                            <li class="word-item"><span class="turkish">sekiz</span> <span class="pronunciation">секиз</span> <span class="russian">восемь</span></li>
+                            <li class="word-item"><span class="turkish">dokuz</span> <span class="pronunciation">докуз</span> <span class="russian">девять</span></li>
+                            <li class="word-item"><span class="turkish">on</span> <span class="pronunciation">он</span> <span class="russian">десять</span></li>
+                            <li class="word-item"><span class="turkish">on bir</span> <span class="pronunciation">он бир</span> <span class="russian">одиннадцать</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Section 10: Adjectives (Прилагательные) - NEW -->
+                    <div class="bg-indigo-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-indigo-700">Прилагательные и Антонимы</h3>
+                        <div class="grid-header"><span>ТУР.</span><span class="hidden sm:inline">ЧТЕНИЕ</span><span>РУС.</span></div>
+                        <ul class="space-y-1">
+                            <li class="word-item"><span class="turkish">güzel</span> <span class="pronunciation">гюзель</span> <span class="russian">красивая, хорошая</span></li>
+                            <li class="word-item"><span class="turkish">çirkin</span> <span class="pronunciation">чиркин</span> <span class="russian">некрасивая</span></li>
+                            <li class="word-item"><span class="turkish">akıllı</span> <span class="pronunciation">акыллы</span> <span class="russian">умная</span></li>
+                            <li class="word-item"><span class="turkish">zengin</span> <span class="pronunciation">зенгин</span> <span class="russian">богатая</span></li>
+                            <li class="word-item"><span class="turkish">fakir</span> <span class="pronunciation">факир</span> <span class="russian">бедная</span></li>
+                            <li class="word-item"><span class="turkish">çalışkan</span> <span class="pronunciation">чалышкан</span> <span class="russian">трудолюбивая</span></li>
+                            <li class="word-item"><span class="turkish">hırslı</span> <span class="pronunciation">хыршлы</span> <span class="russian">амбициозная</span></li>
+                            <li class="word-item"><span class="turkish">küçük</span> <span class="pronunciation">кючюк</span> <span class="russian">маленькая</span></li>
+                            <li class="word-item"><span class="turkish">büyük</span> <span class="pronunciation">бюйюк</span> <span class="russian">большая</span></li>
+                            <li class="word-item"><span class="turkish">iyi</span> <span class="pronunciation">ийи</span> <span class="russian">хорошая</span></li>
+                            <li class="word-item"><span class="turkish">kötü</span> <span class="pronunciation">кётю</span> <span class="russian">плохая</span></li>
+                            <li class="word-item"><span class="turkish">ilk</span> <span class="pronunciation">ильк</span> <span class="russian">первая</span></li>
+                            <li class="word-item"><span class="turkish">son</span> <span class="pronunciation">сон</span> <span class="russian">последняя</span></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Section 11: Location and Origin (Местоположение и Происхождение) - NEW -->
+                    <div class="bg-indigo-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-indigo-700">Происхождение и Место</h3>
+                        <div class="grid-header"><span>ТУР.</span><span class="hidden sm:inline">ЧТЕНИЕ</span><span>РУС.</span></div>
+                        <ul class="space-y-1">
+                            <li class="word-item"><span class="turkish">bura</span> <span class="pronunciation">бура</span> <span class="russian">здесь (это место)</span></li>
+                            <li class="word-item"><span class="turkish">-lı -li -lu -lü</span> <span class="pronunciation">-лы -ли -лу -лю</span> <span class="russian">суффикс "из" (принадлежность)</span></li>
+                            <li class="word-item"><span class="turkish">buralı</span> <span class="pronunciation">буралы</span> <span class="russian">местный</span></li>
+                            <li class="word-item"><span class="turkish">Nereli?</span> <span class="pronunciation">Нэрэли?</span> <span class="russian">Откуда (он/она)?</span></li>
+                            <li class="word-item"><span class="turkish">İzmirli</span> <span class="pronunciation">Измирли</span> <span class="russian">из Измира</span></li>
+                            <li class="word-item"><span class="turkish">Nerelisin?</span> <span class="pronunciation">Нэрэлисин?</span> <span class="russian">Ты откуда?</span></li>
+                            <li class="word-item"><span class="turkish">buralıyım</span> <span class="pronunciation">буралыим</span> <span class="russian">я местный</span></li>
+                            <li class="word-item"><span class="turkish">İzmirliyim</span> <span class="pronunciation">Измирлиим</span> <span class="russian">я из Измира</span></li>
+                            <li class="word-item"><span class="turkish">Nerelisiniz?</span> <span class="pronunciation">Нэрэлисиниз?</span> <span class="russian">Вы откуда?</span></li>
+                            <li class="word-item"><span class="turkish">Rusyalıyım</span> <span class="pronunciation">Русьялыим</span> <span class="russian">я из России</span></li>
+                            <li class="word-item"><span class="turkish">Ukraynalıyım</span> <span class="pronunciation">Украйналыим</span> <span class="russian">я из Украины</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Section 12: Farewell (Прощание) - NEW -->
+                    <div class="bg-indigo-50 p-6 rounded-xl">
+                        <h3 class="text-xl font-bold mb-3 text-indigo-700">Прощание (Vedalaşma)</h3>
+                        <div class="grid-header"><span>ТУР.</span><span class="hidden sm:inline">ЧТЕНИЕ</span><span>РУС.</span></div>
+                        <ul class="space-y-1">
+                            <li class="word-item"><span class="turkish">Güle güle</span> <span class="pronunciation">Гюле гюле</span> <span class="russian">Пока (уходящему)</span></li>
+                            <li class="word-item"><span class="turkish">Hoşçakal</span> <span class="pronunciation">Хошчакал</span> <span class="russian">Пока (остающемуся)</span></li>
+                            <li class="word-item"><span class="turkish">Görüşürüz</span> <span class="pronunciation">Гёрюшюрюз</span> <span class="russian">Увидимся</span></li>
+                            <li class="word-item"><span class="turkish">kendi + ad</span> <span class="pronunciation">кенди</span> <span class="russian">свой, собственный</span></li>
+                            <li class="word-item"><span class="turkish">Görüşmek üzere</span> <span class="pronunciation">Гёрюшмек юзере</span> <span class="russian">До встречи</span></li>
+                        </ul>
+                    </div>
+
+
+                    <!-- Section 13: New Simple Sentences and Grammar Examples -->
+                    <div class="bg-gray-50 p-6 rounded-xl lg:col-span-3">
+                        <h3 class="text-xl font-bold mb-3 text-gray-800">Простые предложения и Грамматика (Обновлено)</h3>
+                        <div class="grid-header"><span>ТУР.</span><span class="hidden sm:inline">ЧТЕНИЕ</span><span>РУС.</span></div>
+                        <ul class="space-y-1">
+                            <li class="word-item"><span class="turkish">bu ne?</span> <span class="pronunciation">бу нэ?</span> <span class="russian">что это?</span></li>
+                            <li class="word-item"><span class="turkish">kitap nerede?</span> <span class="pronunciation">китап нэрэдэ?</span> <span class="russian">где книга?</span></li>
+                            <li class="word-item"><span class="turkish">saat kaç?</span> <span class="pronunciation">саат кач?</span> <span class="russian">который час?</span></li>
+                            <li class="word-item"><span class="turkish">kitap masada</span> <span class="pronunciation">китап масада</span> <span class="russian">книга на столе</span></li>
+                            <li class="word-item"><span class="turkish">çiçek bardakta</span> <span class="pronunciation">чичек бардакта</span> <span class="russian">цветок в стакане</span></li>
+                            <li class="word-item"><span class="turkish">para cüzdanda</span> <span class="pronunciation">пара джюзданда</span> <span class="russian">деньги в кошельке</span></li>
+                            <li class="word-item"><span class="turkish">cüzdan evde</span> <span class="pronunciation">джюздан эвдэ</span> <span class="russian">кошелек дома</span></li>
+                            <li class="word-item"><span class="turkish">saat sekiz</span> <span class="pronunciation">саат секиз</span> <span class="russian">время восемь</span></li>
+                            <li class="word-item"><span class="turkish">saat sekizde</span> <span class="pronunciation">саат секиздэ</span> <span class="russian">в восемь (часов)</span></li>
+                            <li class="word-item"><span class="turkish">bu kim?</span> <span class="pronunciation">бу ким?</span> <span class="russian">кто это?</span></li>
+                            <li class="word-item"><span class="turkish">o nerede?</span> <span class="pronunciation">о нэрэдэ?</span> <span class="russian">где он / она?</span></li>
+                            <li class="word-item"><span class="turkish">bu güzel çiçekler</span> <span class="pronunciation">бу гюзель чичеклер</span> <span class="russian">эти красивые цветы</span></li>
+                            <li class="word-item"><span class="turkish">bu güzel çiçekler senin.</span> <span class="pronunciation">бу гюзель чичеклер сенин.</span> <span class="russian">эти красивые цветы – твои.</span></li>
+                            <li class="word-item"><span class="turkish">durak nerede?</span> <span class="pronunciation">дурак нэрэдэ?</span> <span class="russian">где остановка?</span></li>
+                            <li class="word-item"><span class="turkish">burası neresi?</span> <span class="pronunciation">бурасы нэрэси?</span> <span class="russian">что это за место?</span></li>
+                            <li class="word-item"><span class="turkish">bir tane</span> <span class="pronunciation">бир танэ</span> <span class="russian">одну штуку</span></li>
+                            <li class="word-item"><span class="turkish">bir daha</span> <span class="pronunciation">бир даха</span> <span class="russian">еще раз</span></li>
+                            <li class="word-item"><span class="turkish">bende yok</span> <span class="pronunciation">бендэ йок</span> <span class="russian">у меня нет</span></li>
+                            <li class="word-item"><span class="turkish">bende var</span> <span class="pronunciation">бендэ вар</span> <span class="russian">у меня есть</span></li>
+                        </ul>
+                    </div>
+
                 </div>
             </div>
         </div>
     </div>
     
     <script>
-        // JavaScript for collapsible sections
+        // JavaScript для сворачивающихся разделов
         function toggleContent(id) {
             const content = document.getElementById(id);
             const header = content.previousElementSibling;
@@ -402,6 +418,12 @@
             content.classList.toggle('active');
             arrow.classList.toggle('rotate');
         }
+
+        // По умолчанию разворачиваем раздел A1 при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+             // Можно оставить свернутым, чтобы пользователь сам выбирал, что открыть
+             // toggleContent('contentA1');
+        });
     </script>
 </body>
 </html>
